@@ -1,0 +1,15 @@
+[package]
+name = "digit57"
+version = "0.1.0"
+edition = "2024"
+description = "The 154-byte NumPy MNIST classifier, in Rust without dependencies"
+publish = false
+default-run = "digit57"
+
+[dependencies]
+
+[profile.wasm]
+inherits = "release"
+lto = true
+panic = "abort"
+strip = true

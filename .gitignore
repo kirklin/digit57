@@ -1,0 +1,14 @@
+# Rust
+/target/
+
+# 数据
+/data/
+
+# 网页
+node_modules/
+dist/
+.tanstack/
+*.wasm
+
+# 系统文件
+.DS_Store
