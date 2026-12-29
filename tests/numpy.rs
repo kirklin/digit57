@@ -50,6 +50,17 @@ fn found_key_matches() {
 }
 
 #[test]
+fn evidence_adds_up_to_the_lead() {
+    let classifier = Classifier::new(FOUND_KEY);
+    let scores = classifier.scores(&image());
+    let mean = scores.iter().sum::<f64>() / 10.0;
+    for (digit, score) in scores.iter().enumerate() {
+        let evidence: f64 = classifier.evidence(&image(), digit).iter().sum();
+        assert!((evidence - (mean - score)).abs() < 1e12, "{digit}: {evidence:e}");
+    }
+}
+
+#[test]
 fn at_sign_is_a_zero_weight() {
     // '@' is 2^6, so from its 11th power on nothing is left in 64 bits.
     assert!(KEY.contains(&b'@'));

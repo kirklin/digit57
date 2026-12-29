@@ -95,6 +95,16 @@ impl Classifier {
             .min_by(|&a, &b| scores[a].total_cmp(&scores[b]))
             .unwrap()
     }
+
+    /// What each feature says for a digit: how far its part of the score of this digit lies
+    /// below its part of the mean score.
+    pub fn evidence(&self, image: &[u8; PIXELS], digit: usize) -> [f64; FEATURES] {
+        let features = self.features(image);
+        std::array::from_fn(|i| {
+            let mean = self.weights.iter().map(|row| row[i]).sum::<f64>() / DIGITS as f64;
+            (mean - self.weights[digit][i]) * features[i]
+        })
+    }
 }
 
 /// Feature `i` as a pattern over the stroke maps.

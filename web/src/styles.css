@@ -1,0 +1,58 @@
+@layer ui-sdk; /* First, so that the classes on a page win over the styles of the components. */
+
+@import "tailwindcss" source(".");
+
+@custom-variant dark (@media (prefers-color-scheme: dark));
+
+@theme inline {
+  --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-strong: var(--strong);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-brand: var(--brand);
+  --color-border: var(--border);
+  --color-bar: var(--bar);
+  --color-ring: var(--ring);
+}
+
+/* Black on white, and one red that always means the current prediction. */
+:root {
+  color-scheme: light dark;
+  --background: #ffffff;
+  --foreground: #3d3f42;
+  --strong: #0e0f10;
+  --muted: #f4f5f6;
+  --muted-foreground: #66696e;
+  --brand: #d42a14;
+  --border: #d5d7da;
+  --bar: #a9adb3;
+  --ring: #0e0f10;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0f1011;
+    --foreground: #b9bcc0;
+    --strong: #f2f3f4;
+    --muted: #1a1b1d;
+    --muted-foreground: #8f9399;
+    --brand: #ff5a40;
+    --border: #2e3033;
+    --bar: #5b5f65;
+    --ring: #f2f3f4;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  html { @apply font-sans antialiased; }
+  body { @apply bg-background text-sm text-foreground; }
+  button:not(:disabled) { cursor: pointer; }
+}
+
+@utility focus-outline {
+  @apply outline-none focus-visible:ring-2 focus-visible:ring-ring;
+}
